@@ -6,11 +6,11 @@ if(video&&motionButton){
  let userPaused=false;
  const restricted=()=>reduced.matches||Boolean(navigator.connection?.saveData);
  const sync=()=>{
-  if(restricted()||userPaused||document.hidden){video.pause();motionButton.textContent='Play animation';}
-  else{if(!video.src) video.src=video.dataset.src;video.play().then(()=>{motionButton.textContent='Pause animation';}).catch(()=>{motionButton.textContent='Play animation';});}
+  if(restricted()||userPaused||document.hidden){video.pause();motionButton.textContent='Play preview';}
+  else{if(!video.src) video.src=video.dataset.src;video.play().then(()=>{motionButton.textContent='Pause preview';}).catch(()=>{motionButton.textContent='Play preview';});}
  };
  motionButton.hidden=false;
- motionButton.addEventListener('click',()=>{if(video.paused){userPaused=false;if(!video.src)video.src=video.dataset.src;video.play().then(()=>motionButton.textContent='Pause animation').catch(()=>{});}else{userPaused=true;sync();}});
+ motionButton.addEventListener('click',()=>{if(video.paused){userPaused=false;if(!video.src)video.src=video.dataset.src;video.play().then(()=>motionButton.textContent='Pause preview').catch(()=>{});}else{userPaused=true;sync();}});
  reduced.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);sync();
 }
 const form=document.getElementById('cleanup-planner');

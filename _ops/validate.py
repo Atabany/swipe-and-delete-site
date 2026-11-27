@@ -6,6 +6,8 @@ from pathlib import Path
 from urllib.parse import urlsplit,parse_qs,unquote
 ROOT=Path(__file__).resolve().parent.parent
 CONFIG=json.loads((ROOT/'_ops/config.json').read_text());BASE=CONFIG['base'].rstrip('/')+'/'
+APP_ID=CONFIG['appId'];OLD_APP_ID='6754815949'  # Photo Cleaner: Swipe & Delete, deleted from the App Store on 2026-11-21
+PLAY=CONFIG.get('google_play') or {};PLAY_ON=bool(PLAY.get('enabled'))
 errors=[]
 class Page(HTMLParser):
  def __init__(self):
@@ -31,10 +33,11 @@ class Page(HTMLParser):
   if t=='title':self.inTitle=False
   if t=='script' and self.inLd:self.inLd=False;self.ld.extend(json.loads(self.buf))
 pages={}
+raws={}
 for f in ROOT.glob('*.html'):
  if re.match(r'google[0-9a-f]+\.html',f.name):continue
- p=Page()
- try:p.feed(f.read_text())
+ p=Page();raws[f.name]=f.read_text()
+ try:p.feed(raws[f.name])
  except Exception as e:errors.append(f'{f.name}: parse/JSON-LD error {e}')
  pages[f.name]=p
 sitemap={x.text for x in ET.parse(ROOT/'sitemap.xml').getroot().findall('{*}url/{*}loc')};llms=(ROOT/'llms.txt').read_text();full=(ROOT/'llms-full.txt').read_text()
@@ -53,16 +56,21 @@ for name,p in pages.items():
  if p.canon!=expected:errors.append(f'{name}: canonical mismatch')
  if name!='404.html' and (expected not in sitemap or expected not in llms or expected not in full):errors.append(f'{name}: missing sitemap or LLM coverage')
  text=' '.join(p.text)
- for banned in [r'\$\d',r'\b#1\b',r'guaranteed (?:storage|ranking)',r'\bSwiftSweep\b',r'getphotocleaner\.com',r'6746700862',r'no data (?:is )?collected']:
+ # The site serves Photo Cleaner: Swipe Cleanup since 2026-11-27. Nothing may describe the deleted Swipe & Delete app:
+ # its name, id, bundle, its "personal cleanup plan", "Quick Sweep" or "unlimited swipes" (Swipe Cleanup's Pro is
+ # unlimited deletions). The Android app's Play title is not final: no page names one; the Play badge stays generic.
+ old=[r'Photo Cleaner: Swipe (?:&|and) Delete',r'6754815949',r'com\.atabany\.Clarity',r'(?-i:\bClarity\b)',r'personal cleanup plan',r'Quick Sweep',r'unlimited swipes']
+ for banned in [r'\$\d',r'\b#1\b',r'guaranteed (?:storage|ranking)',r'\bSwiftSweep\b',r'no data (?:is )?collected']+old:
   if re.search(banned,text,re.I):errors.append(f'{name}: unsupported or sibling claim {banned}')
  for img in p.images:
   if any(k not in img for k in ['alt','width','height']):errors.append(f'{name}: image missing alt/dimensions')
  for link in p.links:
   u=urlsplit(link)
   if u.scheme:
-   if u.netloc=='apps.apple.com' and '6754815949' in u.path:
+   if u.netloc=='apps.apple.com' and OLD_APP_ID in link:errors.append(f'{name}: link to the deleted Swipe & Delete app {link}')
+   if u.netloc=='apps.apple.com' and APP_ID in u.path:
     q=parse_qs(u.query)
-    if '6754815949' not in u.path or q.get('pt')!=[CONFIG['providerToken']] or q.get('mt')!=['8'] or not q.get('ct'):errors.append(f'{name}: invalid campaign link')
+    if q.get('pt')!=[CONFIG['providerToken']] or q.get('mt')!=['8'] or not q.get('ct'):errors.append(f'{name}: invalid campaign link')
     else:tags.setdefault(q['ct'][0],set()).add(name)
    continue
   if not u.path:
@@ -85,6 +93,33 @@ for name,p in pages.items():
    if r['ratingValue']!=f['averageUserRating'] or r['ratingCount']!=f['userRatingCount']:errors.append(f'{name}: rating mismatch')
    if ld.get('identifier',{}).get('value')!=CONFIG['appId']:errors.append(f'{name}: incorrect app-store identity')
    if ld.get('@id')!=BASE+'#app':errors.append(f'{name}: inconsistent application identifier')
+for name,raw in raws.items():
+ if f'name="apple-itunes-app" content="app-id={APP_ID},' not in raw:errors.append(f'{name}: Smart App Banner does not point at app {APP_ID}')
+ if OLD_APP_ID in raw:errors.append(f'{name}: mentions the deleted app id {OLD_APP_ID}')
+# Google Play (config.json google_play). Off: no Play link, badge or pair anywhere, so publishing changes nothing visible.
+# On (owner rule 2026-11-26): every App Store badge has its Google Play badge beside it in one .store-pair, on every page
+# and device, with Google's trademark line; nothing in style.css may hide a store badge.
+for name,raw in raws.items():
+ apple=re.findall(r'<a class="download(?: nav-download)?" href="https://apps\.apple\.com/',raw)
+ play=re.findall(r'<a class="download play(?: nav-download)?" href="https://play\.google\.com/store/apps/details\?id=com\.atabany\.photocleaner',raw)
+ if not PLAY_ON:
+  if 'play.google.com' in raw or 'google-play-badge' in raw or 'store-pair' in raw:errors.append(f'{name}: Google Play shown while google_play.enabled is false')
+  continue
+ if len(apple)!=len(play):errors.append(f'{name}: {len(apple)} App Store badges but {len(play)} Google Play badges; every App Store badge needs its Google Play badge')
+ pairs=re.findall(r'<div class="store-pair[^"]*"><a class="download(?: nav-download)?" href="https://apps\.apple\.com/[^>]*>.*?</a><a class="download play',raw)
+ if len(pairs)!=len(apple):errors.append(f'{name}: an App Store badge is not paired with its Google Play badge')
+ if 'Google Play and the Google Play logo are trademarks of Google LLC.' not in raw:errors.append(f'{name}: Google Play badge without the trademark line')
+if PLAY_ON:
+ if urlsplit(PLAY.get('url','')).netloc!='play.google.com' or 'id=com.atabany.photocleaner' not in PLAY.get('url',''):errors.append('google_play.url is not com.atabany.photocleaner on Google Play')
+ if not (ROOT/'assets/google-play-badge.svg').exists():errors.append('missing assets/google-play-badge.svg')
+ if 'play.google.com' not in llms:errors.append('llms.txt does not name the Google Play listing')
+elif 'play.google.com' in llms or 'play.google.com' in full:errors.append('llms files name Google Play while google_play.enabled is false')
+css=(ROOT/'style.css').read_text()
+for sels,body in re.findall(r'([^{}]+)\{([^{}]*)\}',css):
+ if re.search(r'display:\s*none|visibility:\s*hidden',body):
+  for sel in sels.split(','):
+   last=re.sub(r':not\([^)]*\)','',re.split(r'\s*[\s>+~]\s*',sel.strip())[-1])
+   if re.search(r'\.(?:play|play-badge|store-pair|download|badge)(?![\w-])',last):errors.append(f'style.css: {sel.strip()} hides a store badge; every visitor sees both')
 for tag,names in tags.items():
  if len(names)>1:errors.append(f'Campaign tag reused across pages: {tag}: {names}')
 for path in sitemap:

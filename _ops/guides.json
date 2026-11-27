@@ -29,7 +29,7 @@
       {
         "id": "review",
         "title": "Use a focused review when grouping is not enough",
-        "html": "<p>Photo Cleaner: Swipe &amp; Delete provides a swipe-and-review workflow for photo-library cleanup. Use a small, recognizable category for your first session. Make your keep-or-remove choices deliberately, then inspect the selections before confirming deletion. If a group includes something uncertain, keep it and move on. Review is the useful part of the workflow; a larger selected count is not a better result by itself.</p><p>Before starting, decide on one rule such as “keep the best family portrait and every genuinely different expression.” That rule prevents inconsistent decisions halfway through a group. Stop when you no longer feel attentive. A repeatable ten-minute session is often more practical than committing to clean an entire library at once. The app’s role is to organize the work you choose to do.</p>"
+        "html": "<p>Photo Cleaner: Swipe Cleanup groups exact duplicates and similar shots on your device and marks the best shot in each group. Use a small, recognizable category for your first session. Make your keep-or-remove choices deliberately, then inspect the selections in the Trash Bin before confirming deletion. If a group includes something uncertain, keep it and move on. Review is the useful part of the workflow; a larger selected count is not a better result by itself.</p><p>Before starting, decide on one rule such as “keep the best family portrait and every genuinely different expression.” That rule prevents inconsistent decisions halfway through a group. Stop when you no longer feel attentive. A repeatable ten-minute session is often more practical than committing to clean an entire library at once. The app’s role is to organize the work you choose to do.</p>"
       },
       {
         "id": "finish",
@@ -72,7 +72,8 @@
         "title": "Apple: Delete photos on iPhone or iPad",
         "url": "https://support.apple.com/en-us/104967"
       }
-    ]
+    ],
+    "updated": "2026-11-27"
   },
   {
     "slug": "similar-vs-duplicate-photos",
@@ -104,7 +105,7 @@
       {
         "id": "review-workflow",
         "title": "Make recommendations a starting point",
-        "html": "<p>A cleanup app can arrange candidates so you spend less time finding them. Your role is still to check what matters in each group. In Photo Cleaner: Swipe &amp; Delete, work through a focused category and review your chosen removals before confirming. Use the full picture when a tiny preview leaves doubt. Photo analysis is performed on your device; a suggested group does not replace your judgment.</p><p>Begin with an event you remember well. That lets you spot a meaningful alternate expression or an edited version quickly. After a few decisions, pause and look at your keep choices together. Do they retain the story you intended? If you are uncertain about a particular frame, leave it in the library. You can revisit a small deferred group when you have more context or a larger screen.</p>"
+        "html": "<p>A cleanup app can arrange candidates so you spend less time finding them. Your role is still to check what matters in each group. In Photo Cleaner: Swipe Cleanup, open Similars / Duplicates, compare each group with its suggested best shot, and review your chosen removals in the Trash Bin before confirming. Use the full picture when a tiny preview leaves doubt. Photo analysis is performed on your device; a suggested best shot does not replace your judgment.</p><p>Begin with an event you remember well. That lets you spot a meaningful alternate expression or an edited version quickly. After a few decisions, pause and look at your keep choices together. Do they retain the story you intended? If you are uncertain about a particular frame, leave it in the library. You can revisit a small deferred group when you have more context or a larger screen.</p>"
       },
       {
         "id": "example",
@@ -143,7 +144,8 @@
         "title": "Apple: View photo and video information",
         "url": "https://support.apple.com/en-in/guide/iphone/iph0edb9c18f/18.0/ios/18.0"
       }
-    ]
+    ],
+    "updated": "2026-11-27"
   },
   {
     "slug": "delete-screenshots-iphone",
@@ -175,7 +177,7 @@
       {
         "id": "app",
         "title": "Use a focused screenshot session",
-        "html": "<p>Photo Cleaner: Swipe &amp; Delete offers screenshot review as part of its photo-library workflow. Pick that category when you want to work through captures without bouncing between unrelated photos. Keep choices simple and review the selected removals before confirming. If you notice that you are guessing about what an image contains, stop and open it more carefully. A swipe is a convenient decision gesture, not a reason to skip reading.</p><p>Try a short session around one completed task. Keeping the context consistent makes decisions easier: all the captures relate to the same trip or purchase rather than years of unrelated reminders. After the session, inspect your remaining references. If the collection now contains only what you can explain, it is easier to maintain. The built-in Photos approach remains a good option when your batch is already small.</p>"
+        "html": "<p>Photo Cleaner: Swipe Cleanup has a Screenshots category, plus albums for photos saved from messaging apps such as WhatsApp when your library has them. Pick Screenshots when you want to work through captures without bouncing between unrelated photos. Keep choices simple and review the marked items in the Trash Bin before confirming. If you notice that you are guessing about what an image contains, stop and open it more carefully. A swipe is a convenient decision gesture, not a reason to skip reading.</p><p>Try a short session around one completed task. Keeping the context consistent makes decisions easier: all the captures relate to the same trip or purchase rather than years of unrelated reminders. After the session, inspect your remaining references. If the collection now contains only what you can explain, it is easier to maintain. The built-in Photos approach remains a good option when your batch is already small.</p>"
       },
       {
         "id": "maintenance",
@@ -222,7 +224,8 @@
         "title": "Apple: Check iPhone storage",
         "url": "https://support.apple.com/en-us/108429"
       }
-    ]
+    ],
+    "updated": "2026-11-27"
   },
   {
     "slug": "find-large-videos-iphone",
@@ -254,7 +257,7 @@
       {
         "id": "focused-review",
         "title": "Use the app for a focused review",
-        "html": "<p>Photo Cleaner: Swipe &amp; Delete includes large-video review with file details. Use it to identify candidates and make deliberate choices about what belongs in your library. Review the selected items before confirming deletion. Keep any recording whose contents or copy status you have not checked. This app’s role here is media review and cleanup; do not expect it to clear system files or other apps’ caches.</p><p>Build a short list around one purpose, such as removing obsolete screen recordings. Once that list is done, stop and reassess your storage need. If you already have sufficient room, there is no reason to continue removing meaningful videos just because more candidates remain. A useful workflow has a stopping condition that follows your goal. The <a href=\"swipe-photo-cleanup.html\">camera roll plan</a> helps define bounded sessions.</p>"
+        "html": "<p>Photo Cleaner: Swipe Cleanup has a Largest Files view that puts your biggest photos and videos first, a Videos category, and an info view with each item’s file size. Use them to identify candidates and make deliberate choices about what belongs in your library. Review the marked items in the Trash Bin before confirming deletion. Keep any recording whose contents or copy status you have not checked. The app’s role here is media review and cleanup; do not expect it to clear system files or other apps’ caches.</p><p>Build a short list around one purpose, such as removing obsolete screen recordings. Once that list is done, stop and reassess your storage need. If you already have sufficient room, there is no reason to continue removing meaningful videos just because more candidates remain. A useful workflow has a stopping condition that follows your goal. The <a href=\"swipe-photo-cleanup.html\">camera roll plan</a> helps define bounded sessions.</p>"
       },
       {
         "id": "future",
@@ -273,7 +276,7 @@
       },
       {
         "question": "Does this app compress my videos?",
-        "answer": "This guide describes video review and deletion. Compression is not a feature promised by Photo Cleaner: Swipe & Delete on this site."
+        "answer": "This guide describes video review and deletion. Compression is not a feature promised by Photo Cleaner: Swipe Cleanup on this site."
       }
     ],
     "sources": [
@@ -293,7 +296,8 @@
         "title": "Apple: Find Videos and other media types, iOS 26",
         "url": "https://support.apple.com/en-gb/121870"
       }
-    ]
+    ],
+    "updated": "2026-11-27"
   },
   {
     "slug": "icloud-photo-deletion",
@@ -330,7 +334,7 @@
       {
         "id": "app",
         "title": "Keep the cleanup workflow connected to this decision",
-        "html": "<p>Photo Cleaner: Swipe &amp; Delete helps you review photo-library clutter and confirm removals. It does not turn iCloud Photos into a separate archive, and an app selection cannot change what synchronization means. Use the workflow for media you genuinely want to remove, after resolving where your keepers belong. Photo analysis takes place on-device, which concerns scanning privacy rather than the retention behavior of iCloud.</p><p>For the next session, choose one narrow purpose and stop when it is complete. For example, remove screenshots from a finished trip while keeping photographs from that trip. If the phone still needs room, reassess the storage view and your optimization settings. The <a href=\"find-large-videos-iphone.html\">large-video guide</a> can help prioritize actual media sizes, while the <a href=\"swipe-photo-cleanup.html\">camera roll plan</a> provides a repeatable review structure.</p><p><a href=\"deleted-photos-storage-still-full.html\">If photos are deleted but local storage still looks full, check each stage of the cleanup.</a></p>"
+        "html": "<p>Photo Cleaner: Swipe Cleanup helps you review photo-library clutter and confirm removals from its Trash Bin. It does not turn iCloud Photos into a separate archive, and an app selection cannot change what synchronization means. Use the workflow for media you genuinely want to remove, after resolving where your keepers belong. Photo analysis takes place on-device, which concerns scanning privacy rather than the retention behavior of iCloud.</p><p>For the next session, choose one narrow purpose and stop when it is complete. For example, remove screenshots from a finished trip while keeping photographs from that trip. If the phone still needs room, reassess the storage view and your optimization settings. The <a href=\"find-large-videos-iphone.html\">large-video guide</a> can help prioritize actual media sizes, while the <a href=\"swipe-photo-cleanup.html\">camera roll plan</a> provides a repeatable review structure.</p><p><a href=\"deleted-photos-storage-still-full.html\">If photos are deleted but local storage still looks full, check each stage of the cleanup.</a></p>"
       }
     ],
     "faqs": [
@@ -361,7 +365,7 @@
         "url": "https://support.apple.com/en-us/104967"
       }
     ],
-    "updated": "2026-10-18"
+    "updated": "2026-11-27"
   },
   {
     "slug": "swipe-photo-cleanup",
@@ -388,7 +392,7 @@
       {
         "id": "swipe",
         "title": "Use swipe choices in a bounded session",
-        "html": "<p>Photo Cleaner: Swipe &amp; Delete uses right to keep and left to mark for removal. Choose a focused category or a short Quick Sweep session rather than beginning with the whole library. If you change your mind, undo your choice or restore an item in the in-app Trash Bin before confirming deletion. Photo analysis runs on your device; you still decide which candidates belong in the final selection.</p><p>Keep a comfortable pace. When you notice that several decisions have become guesses, pause. A brief break gives you a chance to see whether the next item actually fits the rule you chose. Convenience is helpful when it reduces repetitive navigation, but accuracy depends on attention. You can finish a smaller session today and return tomorrow; progress does not require an unbroken marathon.</p>"
+        "html": "<p>Photo Cleaner: Swipe Cleanup uses right to keep and left to mark for deletion. Choose a focused category, such as Screenshots, one month in Memory Lane or Largest Files, rather than beginning with the whole library. If you change your mind, tap Undo or recover an item from the Trash Bin before confirming deletion. Photo analysis runs on your device; you still decide which candidates belong in the final selection.</p><p>Keep a comfortable pace. When you notice that several decisions have become guesses, pause. A brief break gives you a chance to see whether the next item actually fits the rule you chose. Convenience is helpful when it reduces repetitive navigation, but accuracy depends on attention. You can finish a smaller session today and return tomorrow; progress does not require an unbroken marathon.</p>"
       },
       {
         "id": "final-review",
@@ -408,7 +412,7 @@
       },
       {
         "question": "Does a left swipe instantly delete a photo in this app?",
-        "answer": "It marks a removal choice. You can undo or restore an item in the in-app Trash Bin before you confirm deletion."
+        "answer": "It moves the photo to the app’s Trash Bin. You can undo the swipe or recover the item there before you confirm deletion."
       },
       {
         "question": "What should I do with photos I cannot decide about?",
@@ -428,7 +432,8 @@
         "title": "Apple: Check iPhone storage",
         "url": "https://support.apple.com/en-us/108429"
       }
-    ]
+    ],
+    "updated": "2026-11-27"
   },
   {
     "slug": "deleted-photos-storage-still-full",
@@ -437,7 +442,7 @@
     "heading": "Deleted photos, but your iPhone storage is still full?",
     "intro": "First check whether the photos were actually deleted from Apple Photos, then check Recently Deleted and Settings → General → iPhone Storage. Removing photos from a review queue or deleting optimized copies can produce a different result from the total file size you expected.",
     "published": "2026-10-18",
-    "updated": "2026-10-18",
+    "updated": "2026-11-27",
     "sections": [
       {
         "id": "which-storage",
@@ -447,7 +452,7 @@
       {
         "id": "review-queue",
         "title": "2. Separate the app’s review queue from Apple deletion",
-        "html": "<p>In Photo Cleaner: Swipe &amp; Delete, marking a photo for removal is a decision awaiting review. The in-app Trash Bin lets you inspect those choices and restore anything you want to keep before confirming deletion. A selected-item count is therefore not evidence that those items have left the system photo library.</p><p>Open a familiar selected photo in Apple Photos to check its state. If it is still in the main library, return to the app’s review step and decide whether to complete the deletion. Read the system confirmation carefully. Keep uncertain items rather than approving a large group just to reach an estimated storage target.</p>"
+        "html": "<p>In Photo Cleaner: Swipe Cleanup, a left swipe moves a photo to the app’s Trash Bin: a decision awaiting review. There you can inspect those choices and recover anything you want to keep before confirming deletion. A count of items in the Trash Bin is therefore not evidence that those items have left the system photo library.</p><p>Open a familiar selected photo in Apple Photos to check its state. If it is still in the main library, return to the app’s review step and decide whether to complete the deletion. Read the system confirmation carefully. Keep uncertain items rather than approving a large group just to reach an estimated storage target.</p>"
       },
       {
         "id": "recently-deleted",
@@ -510,7 +515,7 @@
     "description": "Understand which photos a cleanup app can see, change its selected-photo access, and review your library without sharing everything.",
     "heading": "Clean up iPhone photos with Limited Access",
     "intro": "A cleanup app with Limited Access can review only the photos and videos you have shared with it. Review your library directly in Apple Photos, or add a deliberate selection in Settings before returning to the cleanup app.",
-    "updated": "2026-10-22",
+    "updated": "2026-11-27",
     "published": "2026-10-22",
     "sections": [
       {
@@ -535,8 +540,8 @@
       },
       {
         "id": "swipe-and-delete",
-        "title": "How this applies to Swipe & Delete",
-        "html": "<p>Photo Cleaner: Swipe &amp; Delete accepts authorized or limited Photos access. Its Settings screen reports the permission state and provides a way to open iPhone settings for an existing permission choice. With limited access, its review is bounded by the items iOS makes available. Purchasing Pro does not expand that system permission.</p><p>Use the app's swipe controls to keep an item or mark it for removal, then check the in-app Trash before confirming deletion. That review queue is part of the cleanup workflow; the permission selection in iPhone Settings is not a replacement for it. Photo analysis runs on your device. See <a href=\"how-it-works.html\">how photo review works and its limits</a> and the <a href=\"privacy.html\">privacy information</a> before deciding what access suits you.</p>"
+        "title": "How this applies to Photo Cleaner",
+        "html": "<p>Photo Cleaner: Swipe Cleanup works with full or limited Photos access. Its Settings screen shows the current permission in the Permissions row, and tapping it opens iPhone Settings for an existing permission choice. With limited access, its review is bounded by the items iOS makes available. Buying Photo Cleaner Pro does not expand that system permission.</p><p>Use the app's swipe controls to keep an item or mark it for removal, then check the in-app Trash before confirming deletion. That review queue is part of the cleanup workflow; the permission selection in iPhone Settings is not a replacement for it. Photo analysis runs on your device. See <a href=\"how-it-works.html\">how photo review works and its limits</a> and the <a href=\"privacy.html\">privacy information</a> before deciding what access suits you.</p>"
       },
       {
         "id": "before-deleting",
@@ -591,7 +596,7 @@
     "description": "Why Live Photos use extra iPhone storage, how to stop new ones, what turning Live off really changes, and how to clear old ones you no longer need.",
     "heading": "Are Live Photos taking up space on your iPhone?",
     "intro": "Yes: a Live Photo keeps a short video and its audio alongside the still image, so it holds more data than the same shot without motion. To stop new ones, set Live to Off in Camera and turn on Preserve Settings; to reclaim space from old ones, delete those you no longer want and clear them from Recently Deleted.",
-    "updated": "2026-11-04",
+    "updated": "2026-11-27",
     "published": "2026-11-04",
     "sections": [
       {
@@ -621,8 +626,8 @@
       },
       {
         "id": "swipe-and-delete",
-        "title": "Review Live Photos one at a time in Swipe & Delete",
-        "html": "<p>Photo Cleaner: Swipe &amp; Delete gathers them into a single queue, which helps when a grid makes every shot look alike. On Home, go to Browse library, then All Categories, then Live Photos under Photo types. Cards play the motion, so you can judge the real moment. Swipe right to keep or left to mark for removal, and use Undo if you change your mind.</p><p>Nothing is deleted until you open the Trash Bin, select items and tap Delete. Recover takes an item back out of the Trash Bin. After you confirm in the iOS dialog, items move to Recently Deleted, where the 30-day rule above applies. Three limits are worth knowing. The app does not convert a Live Photo to a still: it keeps or removes the whole item. Its storage figures are estimates, so use iPhone Storage for the real result. And with Limited Access it can only see the photos you have shared with it, as our <a href=\"limited-photo-access-iphone.html\">Limited Access guide</a> explains. The free allowance is one-time; beyond it, Pro is optional and Apple Photos remains free.</p>"
+        "title": "Review Live Photos one at a time in Photo Cleaner",
+        "html": "<p>Photo Cleaner: Swipe Cleanup gathers them into a single queue, which helps when a grid makes every shot look alike. On Home, scroll down to All Categories and tap Live Photos. The card on top plays its motion, so you can judge the real moment. Swipe right to keep or left to mark for removal, and use Undo if you change your mind.</p><p>Nothing is deleted until you open the Trash Bin, choose the items and tap Delete. Recover takes an item back out of the Trash Bin. After you confirm in the iOS dialog, items move to Recently Deleted, where the 30-day rule above applies. Three limits are worth knowing. The app does not convert a Live Photo to a still: it keeps or removes the whole item. Its storage figures are estimates, so use iPhone Storage for the real result. And with Limited Access it can only see the photos you have shared with it, as our <a href=\"limited-photo-access-iphone.html\">Limited Access guide</a> explains. The first 100 deletions are free, once; beyond them, Pro is optional and Apple Photos remains free.</p>"
       },
       {
         "id": "worked-plan",
@@ -644,7 +649,7 @@
         "answer": "Set Live to Off in Camera, then go to Settings, Camera, Preserve Settings and make sure Live Photo is on. That saves your last choice instead of resetting it."
       },
       {
-        "question": "Can Swipe & Delete turn Live Photos into still photos?",
+        "question": "Can Photo Cleaner turn Live Photos into still photos?",
         "answer": "No. It helps you review them and keep or remove each whole item. To make a still of a photo you keep, use the Live control in the Edit screen of Apple Photos."
       }
     ],
@@ -686,7 +691,7 @@
     "heading": "Organize iPhone photos into albums without extra copies",
     "intro": "Use albums in Apple Photos to organize existing library items; you do not need to duplicate each picture first. Removing an item from an album and deleting the original are different actions, so choose the command that matches your goal.",
     "published": "2026-11-19",
-    "updated": "2026-11-19",
+    "updated": "2026-11-27",
     "sections": [
       {
         "id": "start-with-an-album",
@@ -716,7 +721,7 @@
       {
         "id": "separate-storage-cleanup",
         "title": "Treat storage cleanup as a separate decision",
-        "html": "<p>If the real problem is device space, album organization alone is not a deletion workflow. First understand what is taking up storage, then review the files you no longer want. With iCloud Photos enabled, deleting a photo also affects other devices using the same synced library. Keep a separate copy of irreplaceable material before removing originals.</p><p>Photo Cleaner: Swipe &amp; Delete is intended for reviewing what to keep or mark for removal, with an in-app Trash review before confirmed deletion. Use Apple Photos when your task is simply arranging albums. If you need cleanup instead, our <a href=\"similar-vs-duplicate-photos.html\">similar-versus-duplicate guide</a> explains the comparison decision, and the <a href=\"cleanup-planner.html\">local cleanup planner</a> helps estimate which file group deserves attention. Neither an album name nor an estimate guarantees storage savings.</p>"
+        "html": "<p>If the real problem is device space, album organization alone is not a deletion workflow. First understand what is taking up storage, then review the files you no longer want. With iCloud Photos enabled, deleting a photo also affects other devices using the same synced library. Keep a separate copy of irreplaceable material before removing originals.</p><p>Photo Cleaner: Swipe Cleanup is intended for reviewing what to keep or mark for removal, with a Trash Bin review before confirmed deletion. Use Apple Photos when your task is simply arranging albums. If you need cleanup instead, our <a href=\"similar-vs-duplicate-photos.html\">similar-versus-duplicate guide</a> explains the comparison decision, and the <a href=\"cleanup-planner.html\">local cleanup planner</a> helps estimate which file group deserves attention. Neither an album name nor an estimate guarantees storage savings.</p>"
       },
       {
         "id": "check-your-work",

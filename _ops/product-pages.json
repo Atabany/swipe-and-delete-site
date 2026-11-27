@@ -1,20 +1,20 @@
 [
   {
     "slug": "how-it-works",
-    "title": "How Swipe & Delete Reviews Photos — Methods and Limits",
-    "desc": "How Photo Cleaner: Swipe & Delete finds review candidates, handles photo permissions and iCloud, and keeps you in control before deletion.",
+    "title": "How Photo Cleaner Reviews Photos — Methods and Limits",
+    "desc": "How Photo Cleaner: Swipe Cleanup finds review candidates, handles photo permissions and iCloud, and keeps you in control before deletion.",
     "heading": "How photo review works—and what it cannot decide for you.",
-    "intro": "Photo Cleaner: Swipe & Delete finds photos worth reviewing and helps you make the final choice. Its photo analysis runs on your iPhone; a similarity result is a review suggestion, not proof that two memories are interchangeable.",
+    "intro": "Photo Cleaner: Swipe Cleanup finds photos worth reviewing and helps you make the final choice. Its photo analysis runs on your iPhone or iPad; a similarity result is a review suggestion, not proof that two memories are interchangeable.",
     "sections": [
       {
         "id": "workflow",
         "title": "The review workflow",
-        "html": "<ol><li>Choose cleanup priorities and a manageable category, such as similar shots, old screenshots, or large videos.</li><li>Review the candidates. Swipe right to keep an item and left to mark it for removal.</li><li>Undo a swipe or restore marked items from the in-app Trash Bin if you change your mind.</li><li>Review your selections and confirm deletion when you are ready.</li></ol><p>A storage estimate helps you choose a starting point. It does not mean those bytes are already free, and it does not obligate you to remove anything. The <a href=\"cleanup-planner.html\">website planner</a> works separately: it calculates from the counts and average sizes you enter and never scans your library.</p>"
+        "html": "<ol><li>Choose a manageable category, such as Similars / Duplicates, Blurry Photos, Screenshots, Largest Files or one month in Memory Lane.</li><li>Review the candidates. Swipe right to keep an item and left to mark it for removal.</li><li>Undo a swipe or recover marked items from the Trash Bin if you change your mind.</li><li>Review your selections and confirm deletion when you are ready.</li></ol><p>A storage estimate helps you choose a starting point. It does not mean those bytes are already free, and it does not obligate you to remove anything. The <a href=\"cleanup-planner.html\">website planner</a> works separately: it calculates from the counts and average sizes you enter and never scans your library.</p>"
       },
       {
         "id": "similarity",
         "title": "Similar photos are candidates, not identical files",
-        "html": "<p>The app compares visual representations of authorized photos on the device to identify review candidates. Its detection code uses compact signatures from thumbnails and visual feature comparisons. This helps surface repeated compositions without sending your library to a remote scanning service.</p><p>A visual comparison has limits. A crop, edit, change in lighting, screenshot, or unusual composition can change a result. Two burst shots can look nearly identical while capturing different expressions. A matching visual signature is not a byte-for-byte comparison of the original files, and a suggested group is not an instruction to delete every item except one.</p><p>Inspect faces, text, sharpness, framing, and context before removing a photo. No measured accuracy rate or universal detection guarantee is claimed here. Learn the difference in our <a href=\"similar-vs-duplicate-photos.html\">similar versus duplicate photos guide</a>.</p>"
+        "html": "<p>The app compares visual representations of authorized photos on the device to identify review candidates. Its detection code first compares compact visual signatures to find candidate pairs, then checks them with Apple’s Vision feature prints, and suggests a best shot from sharpness, face quality and composition scores. This helps surface repeated compositions without sending your library to a remote scanning service.</p><p>A visual comparison has limits. A crop, edit, change in lighting, screenshot, or unusual composition can change a result. Two burst shots can look nearly identical while capturing different expressions. A matching visual signature is not a byte-for-byte comparison of the original files, and a suggested group is not an instruction to delete every item except one.</p><p>Inspect faces, text, sharpness, framing, and context before removing a photo. No measured accuracy rate or universal detection guarantee is claimed here. Learn the difference in our <a href=\"similar-vs-duplicate-photos.html\">similar versus duplicate photos guide</a>.</p>"
       },
       {
         "id": "permissions",
@@ -29,17 +29,17 @@
       {
         "id": "deletion",
         "title": "Your final confirmation and recovery window",
-        "html": "<p>Marking an item in the app and permanently removing a file are different stages. You can restore marked items in the in-app Trash Bin before confirming deletion. After deletion through Photos, Apple normally keeps the item in Recently Deleted for 30 days unless it is permanently removed sooner.</p><p>When iCloud Photos is enabled, deletion syncs to other devices using that library. iCloud synchronization is not a separate archive that preserves a deleted item indefinitely. Maintain a separate copy of irreplaceable media and check a backup before relying on it.</p><p><a href=\"https://support.apple.com/en-us/104967\">Apple’s deletion and recovery instructions</a> explain the recovery window and synced deletion.</p>"
+        "html": "<p>Marking an item in the app and permanently removing a file are different stages. You can recover marked items in the Trash Bin before confirming deletion. After deletion through Photos, Apple normally keeps the item in Recently Deleted for 30 days unless it is permanently removed sooner.</p><p>When iCloud Photos is enabled, deletion syncs to other devices using that library. iCloud synchronization is not a separate archive that preserves a deleted item indefinitely. Maintain a separate copy of irreplaceable media and check a backup before relying on it.</p><p><a href=\"https://support.apple.com/en-us/104967\">Apple’s deletion and recovery instructions</a> explain the recovery window and synced deletion.</p>"
       },
       {
         "id": "purchases",
         "title": "Photo analysis and purchase services",
-        "html": "<p>Photo analysis happens on the phone. Apple and RevenueCat process purchase services and Pro entitlements, which involve purchase information and app-user identifiers. This distinction matters: on-device analysis does not mean no data is processed by any service.</p><p>The app starts with a one-time free allowance. Optional Pro purchases unlock unlimited swipes and advanced cleanup tools. The available options and their current terms appear in the app before purchase. See the <a href=\"privacy.html\">privacy information</a> and <a href=\"support.html\">purchase support</a>.</p>"
+        "html": "<p>Photo analysis happens on the phone. Apple and RevenueCat process purchase services and Pro entitlements, which involve purchase information and app-user identifiers. This distinction matters: on-device analysis does not mean no data is processed by any service.</p><p>The app includes 100 free deletions, a one-time allowance; the cleanup tools themselves work without Pro. Optional Photo Cleaner Pro adds unlimited deletions and 12 weeks of stats, as a subscription or a one-time lifetime purchase. The available options and their current terms appear in the app before purchase. See the <a href=\"privacy.html\">privacy information</a> and <a href=\"support.html\">purchase support</a>.</p>"
       },
       {
         "id": "methodology",
         "title": "How this explanation is checked",
-        "html": "<p>Written by Mohamed Elatabany, the app’s developer. This explanation was checked against the photo-detection implementation, permission and deletion flows, and the public App Store description on October 4, 2026. It is a product explanation, not an independent laboratory benchmark.</p><p>There is no claim that Swipe &amp; Delete is more accurate than Apple Photos or another cleaner. Use the <a href=\"best-photo-cleaner-apps.html\">task-based app comparison</a> to decide which workflow fits your needs. Send an incorrect or outdated detail through <a href=\"support.html\">support</a>, including the page URL and what should be corrected.</p>"
+        "html": "<p>Written by Mohamed Elatabany, the app’s developer. This explanation was checked against the photo-detection implementation, permission and deletion flows, and the public App Store description of version 2.6.0 on November 27, 2026. It is a product explanation, not an independent laboratory benchmark.</p><p>There is no claim that Photo Cleaner is more accurate than Apple Photos or another cleaner. Use the <a href=\"best-photo-cleaner-apps.html\">task-based app comparison</a> to decide which workflow fits your needs. Send an incorrect or outdated detail through <a href=\"support.html\">support</a>, including the page URL and what should be corrected.</p>"
       }
     ],
     "faqs": [
@@ -55,6 +55,7 @@
         "question": "Does a storage estimate equal space already freed?",
         "answer": "No. It is an estimate before deletion. Original file size can differ from local device space, especially with Optimize iPhone Storage."
       }
-    ]
+    ],
+    "updated": "2026-11-27"
   }
 ]

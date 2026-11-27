@@ -1,32 +1,35 @@
 {
-  "trackName": "Photo Cleaner: Swipe & Delete",
-  "bundleId": "com.atabany.Clarity",
-  "version": "1.14.0",
+  "trackName": "Photo Cleaner: Swipe Cleanup",
+  "bundleId": "com.atabany.PhotoCleaner",
+  "version": "2.6.0",
   "minimumOsVersion": "17.0",
-  "averageUserRating": 5,
-  "userRatingCount": 2,
+  "averageUserRating": 4.57143,
+  "userRatingCount": 35,
   "sellerName": "Mohamed Elatabany",
-  "trackViewUrl": "https://apps.apple.com/us/app/photo-cleaner-swipe-delete/id6754815949?uo=4",
-  "artworkUrl512": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cb/65/bf/cb65bf39-503f-4692-a38f-25db4a5b54a9/SwipeAppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+  "trackViewUrl": "https://apps.apple.com/us/app/photo-cleaner-swipe-cleanup/id6746700862?uo=4",
+  "artworkUrl512": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2a/5d/e6/2a5de670-8721-18d0-9cfd-84b53fcd9caa/SwiftSweepAppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
   "languageCodesISO2A": [
     "EN",
     "FR",
     "DE",
+    "IT",
     "JA",
+    "KO",
+    "PT",
     "RU",
     "ZH",
     "ES"
   ],
-  "description": "Make room for more memories. Find duplicate and similar photos, review blurry shots and large videos, and clear the clutter with a personal cleanup plan.\n\nKNOW WHERE TO START\nSee an estimate of the storage you could reclaim. Choose what you want to clean up and follow a plan based on your priorities.\n\nKEEP THE PHOTOS YOU LOVE\nCompare similar shots and keep your favorites. Review screenshots, bursts, Live Photos and photos saved from messaging apps in focused sessions.\n\nSWIPE, THEN REVIEW\nSwipe right to keep and left to mark for removal. Undo a swipe or restore an item from the in-app Trash Bin before you confirm deletion. You choose what goes.\n\nFIND WHAT TAKES UP SPACE\nReview large videos and unwanted images, with file details and cleanup progress to help you decide.\n\nREVISIT YOUR MEMORIES\nBrowse by date, album or category. Memory Lane brings back photos from this day in previous years.\n\nPHOTO ANALYSIS ON YOUR DEVICE\nYour photos are not uploaded for scanning, duplicate detection or cleanup decisions.\n\nSTART FREE\nPro unlocks unlimited swipes and advanced cleanup tools. Subscription and one-time purchase options depend on availability. The price and terms are shown before purchase.\n\nTerms of Use:\nhttps://www.apple.com/legal/internet-services/itunes/dev/stdeula\n\nPrivacy Policy:\nhttps://swipeanddelete.app/privacy.html\n\nOfficial website: https://swipeanddelete.app/",
-  "checkedDate": "2026-11-19",
+  "description": "Make room for your next memory. Review the photos and videos you no longer need with Photo Cleaner.\n\nSWIPE, REVIEW, DECIDE\nSwipe right to keep and left to mark for deletion. Your picks go to the Trash Bin first. Nothing is deleted until you confirm.\n\nFIND WHAT TO REVIEW\n• Compare similar and duplicate photo groups, with the best shot marked.\n• Review blurry photos ranked by detection confidence.\n• Start with your largest videos.\n• Clear out screenshots you no longer need.\n\nREDISCOVER YOUR MEMORIES\nBrowse Memory Lane by month or revisit photos from this day. Track your progress, streaks and estimated storage freed as you go.\n\nANALYSIS ON YOUR IPHONE\nPhoto analysis happens on your iPhone.\n\nCHOOSE YOUR PLAN\nA basic tier is available. Choose a subscription or a one-time lifetime purchase for paid access. Purchase options and local prices are shown in the product.\n\nStorage savings are estimates.\n\nTerms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPrivacy Policy: https://getphotocleaner.com/privacy.html",
+  "checkedDate": "2026-11-27",
   "reviews": [
     {
       "rating": 5,
-      "title": "Me gusta",
-      "body": "Práctica, sencilla, genial!",
-      "reviewerNickname": "Daniiel601",
-      "createdDate": "2026-08-18T14:47:48-07:00",
-      "territory": "MEX"
+      "title": "Best of them all",
+      "body": "Literally the only app that actually finds exact duplicates and it does it very quickly absolutely love this and i have 6 of these apps ive tried",
+      "reviewerNickname": "Boogs1329",
+      "createdDate": "2026-06-14",
+      "territory": "USA"
     }
   ]
 }
