@@ -90,7 +90,8 @@ for name,p in pages.items():
     if q['name'] not in text or q['acceptedAnswer']['text'] not in text:errors.append(f'{name}: FAQ markup differs from visible text')
   if ld.get('@type')=='MobileApplication':
    f=json.loads((ROOT/'_ops/facts.json').read_text());r=ld['aggregateRating']
-   if r['ratingValue']!=f['averageUserRating'] or r['ratingCount']!=f['userRatingCount']:errors.append(f'{name}: rating mismatch')
+   if r['ratingValue']!=f['worldAverageRating'] or r['ratingCount']!=f['worldRatingCount']:errors.append(f'{name}: rating mismatch')
+   if f"from {f['worldRatingCount']} ratings on the App Store worldwide" not in text:errors.append(f'{name}: visible rating lacks the worldwide count')
    if ld.get('identifier',{}).get('value')!=CONFIG['appId']:errors.append(f'{name}: incorrect app-store identity')
    if ld.get('@id')!=BASE+'#app':errors.append(f'{name}: inconsistent application identifier')
 for name,raw in raws.items():

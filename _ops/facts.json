@@ -1,13 +1,13 @@
 {
   "trackName": "Photo Cleaner: Swipe Cleanup",
   "bundleId": "com.atabany.PhotoCleaner",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "minimumOsVersion": "17.0",
   "averageUserRating": 4.57143,
   "userRatingCount": 35,
   "sellerName": "Mohamed Elatabany",
   "trackViewUrl": "https://apps.apple.com/us/app/photo-cleaner-swipe-cleanup/id6746700862?uo=4",
-  "artworkUrl512": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2a/5d/e6/2a5de670-8721-18d0-9cfd-84b53fcd9caa/SwiftSweepAppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+  "artworkUrl512": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a3/03/cc/a303cce9-bb44-3a94-e2f4-e2fda1d02af0/SwiftSweepAppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
   "languageCodesISO2A": [
     "EN",
     "FR",
@@ -21,7 +21,7 @@
     "ES"
   ],
   "description": "Make room for your next memory. Review the photos and videos you no longer need with Photo Cleaner.\n\nSWIPE, REVIEW, DECIDE\nSwipe right to keep and left to mark for deletion. Your picks go to the Trash Bin first. Nothing is deleted until you confirm.\n\nFIND WHAT TO REVIEW\n• Compare similar and duplicate photo groups, with the best shot marked.\n• Review blurry photos ranked by detection confidence.\n• Start with your largest videos.\n• Clear out screenshots you no longer need.\n\nREDISCOVER YOUR MEMORIES\nBrowse Memory Lane by month or revisit photos from this day. Track your progress, streaks and estimated storage freed as you go.\n\nANALYSIS ON YOUR IPHONE\nPhoto analysis happens on your iPhone.\n\nCHOOSE YOUR PLAN\nA basic tier is available. Choose a subscription or a one-time lifetime purchase for paid access. Purchase options and local prices are shown in the product.\n\nStorage savings are estimates.\n\nTerms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPrivacy Policy: https://getphotocleaner.com/privacy.html",
-  "checkedDate": "2026-11-27",
+  "checkedDate": "2026-12-01",
   "reviews": [
     {
       "rating": 5,
@@ -31,5 +31,8 @@
       "createdDate": "2026-06-14",
       "territory": "USA"
     }
-  ]
+  ],
+  "worldRatingCount": 123,
+  "worldAverageRating": 4.62601,
+  "worldStorefronts": 175
 }
