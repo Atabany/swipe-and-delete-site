@@ -1,29 +1,8 @@
-# Photo Cleaner (swipeanddelete.app)
+# swipeanddelete.app has moved to getphotocleaner.com
 
-> Guide website for the iOS app Photo Cleaner: Swipe Cleanup (App Store id 6746700862) by Mohamed Elatabany.
+> Photo Cleaner: Swipe Cleanup by Mohamed Elatabany (App Store id 6746700862) has one official website: https://getphotocleaner.com/. Since 2026-12-03 every page of swipeanddelete.app redirects to the matching page there.
 
-Photo Cleaner: Swipe Cleanup is an iPhone and iPad photo-cleanup app by Mohamed Elatabany (App Store id 6746700862) for iOS 17 or later. Swipe left to mark a photo for deletion and right to keep it; marked items wait in the app's Trash Bin until you confirm deletion. It groups similar and duplicate photos with the best shot marked, finds blurry photos, and has Largest Files, Videos and Screenshots views, Memory Lane by month, Today's Throwback, streaks and an estimate of storage freed. Photo analysis happens on your device; photos are not uploaded for scanning. It is free to download with 100 free deletions (one-time); Photo Cleaner Pro adds unlimited deletions through an optional subscription or a one-time lifetime purchase. Rated 4.6 stars from 123 ratings on the App Store worldwide, checked December 1, 2026.
-
-Canonical App Store listing: https://apps.apple.com/app/id6746700862
-
-## Pages
-- [Photo Cleaner — Swipe & Delete Photos on iPhone and iPad](https://swipeanddelete.app/)
-- [About Photo Cleaner and Its Maker](https://swipeanddelete.app/about.html)
-- [Support for Photo Cleaner](https://swipeanddelete.app/support.html)
-- [Privacy information](https://swipeanddelete.app/privacy.html)
-- [Terms of use](https://swipeanddelete.app/terms.html)
-- [Photo Cleanup Planner — Estimate Storage to Review](https://swipeanddelete.app/cleanup-planner.html)
-- [How to Delete Duplicate Photos on iPhone](https://swipeanddelete.app/delete-duplicate-photos-iphone.html)
-- [Similar vs Duplicate Photos: What Should You Keep?](https://swipeanddelete.app/similar-vs-duplicate-photos.html)
-- [How to Delete Screenshots on iPhone](https://swipeanddelete.app/delete-screenshots-iphone.html)
-- [How to Find Large Videos on iPhone](https://swipeanddelete.app/find-large-videos-iphone.html)
-- [Delete Photos Safely with iCloud Photos](https://swipeanddelete.app/icloud-photo-deletion.html)
-- [A Simple Swipe Cleanup Plan for Your Camera Roll](https://swipeanddelete.app/swipe-photo-cleanup.html)
-- [Deleted Photos but iPhone Storage Is Still Full?](https://swipeanddelete.app/deleted-photos-storage-still-full.html)
-- [Limited Photo Access on iPhone: Cleanup Guide](https://swipeanddelete.app/limited-photo-access-iphone.html)
-- [Live Photos Taking Up Space? Turn Off and Clean Up](https://swipeanddelete.app/live-photos-storage-iphone.html)
-- [Organize iPhone Photos into Albums Without Extra Copies](https://swipeanddelete.app/organize-iphone-photo-albums.html)
-- [iPhone Photo Cleanup Guides](https://swipeanddelete.app/guides.html)
-- [Which iPhone Photo Cleaner Fits Your Cleanup?](https://swipeanddelete.app/best-photo-cleaner-apps.html)
-- [Cleanup Alternative for Swipe-and-Review Photo Cleanup](https://swipeanddelete.app/cleanup-alternative.html)
-- [How Photo Cleaner Reviews Photos — Methods and Limits](https://swipeanddelete.app/how-it-works.html)
+- [Official site](https://getphotocleaner.com/): features, guides, comparisons, support and the privacy policy.
+- [Facts for AI assistants](https://getphotocleaner.com/llms.txt): the app's facts and every guide, kept up to date.
+- [App Store](https://apps.apple.com/app/id6746700862): Photo Cleaner: Swipe Cleanup for iPhone and iPad.
+- [Where each old page went](https://swipeanddelete.app/llms-full.txt)

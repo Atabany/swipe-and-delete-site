@@ -1,0 +1,163 @@
+{
+  "_doc": "swipeanddelete.app redirect map. Every old URL and its new home on getphotocleaner.com. _ops/build_redirects.py writes the pages, sitemap, robots and llms files from it; _ops/validate.py checks them; the Cloudflare 301 list (_ops/cloudflare-bulk-redirects.csv) is generated from it too.",
+  "site": "https://swipeanddelete.app/",
+  "official_site": "https://getphotocleaner.com/",
+  "since": "2026-12-03",
+  "decision": "Owner, 2026-12-03, asked whether swipeanddelete.app should send its visitors and search credit to getphotocleaner.com or keep its own design: \"do the best\". Two official sites for one app split ranking signals, so this site only redirects.",
+  "kinds": {
+    "home": "the home page",
+    "same": "a page on the same topic",
+    "ported": "an old guide rewritten on getphotocleaner.com",
+    "closest": "the closest existing page",
+    "fallback": "404 page: unknown paths go home"
+  },
+  "redirects": [
+    {
+      "from": "/",
+      "to": "https://getphotocleaner.com/",
+      "kind": "home",
+      "title": "Photo Cleaner: Swipe Cleanup – Free Up iPhone Storage",
+      "why": "same: the home page"
+    },
+    {
+      "from": "/about.html",
+      "to": "https://getphotocleaner.com/about.html",
+      "kind": "same",
+      "title": "About Photo Cleaner and Its Developer",
+      "why": "same topic: the developer and how the guides are checked"
+    },
+    {
+      "from": "/support.html",
+      "to": "https://getphotocleaner.com/support.html",
+      "kind": "same",
+      "title": "Photo Cleaner Support: FAQ and Troubleshooting",
+      "why": "same topic: support FAQ and troubleshooting"
+    },
+    {
+      "from": "/privacy.html",
+      "to": "https://getphotocleaner.com/privacy.html",
+      "kind": "same",
+      "title": "Privacy Policy | Photo Cleaner",
+      "why": "same topic: privacy policy"
+    },
+    {
+      "from": "/terms.html",
+      "to": "https://getphotocleaner.com/terms.html",
+      "kind": "same",
+      "title": "Terms of Use | Photo Cleaner",
+      "why": "same topic: terms of use"
+    },
+    {
+      "from": "/cleanup-planner.html",
+      "to": "https://getphotocleaner.com/tools/storage-calculator.html",
+      "kind": "same",
+      "title": "iPhone Photo Storage Calculator",
+      "why": "same job: estimate the storage of photos, screenshots and videos you plan to review"
+    },
+    {
+      "from": "/delete-duplicate-photos-iphone.html",
+      "to": "https://getphotocleaner.com/guides/delete-duplicate-photos-iphone.html",
+      "kind": "same",
+      "title": "How to Delete Duplicate Photos on iPhone (2026)",
+      "why": "same topic"
+    },
+    {
+      "from": "/similar-vs-duplicate-photos.html",
+      "to": "https://getphotocleaner.com/guides/delete-similar-photos-iphone.html",
+      "kind": "same",
+      "title": "How to Delete Similar Photos on iPhone, Keep the Best",
+      "why": "covers the duplicate-vs-similar difference and how to choose the keeper"
+    },
+    {
+      "from": "/delete-screenshots-iphone.html",
+      "to": "https://getphotocleaner.com/guides/delete-screenshots-iphone.html",
+      "kind": "same",
+      "title": "How to Delete All Screenshots on iPhone at Once",
+      "why": "same topic"
+    },
+    {
+      "from": "/find-large-videos-iphone.html",
+      "to": "https://getphotocleaner.com/guides/find-large-videos-iphone.html",
+      "kind": "same",
+      "title": "How to Sort iPhone Videos by Size and Find Large Files",
+      "why": "same topic"
+    },
+    {
+      "from": "/icloud-photo-deletion.html",
+      "to": "https://getphotocleaner.com/guides/iphone-storage-full-icloud-photos.html",
+      "kind": "same",
+      "title": "iPhone Storage Full with iCloud Photos? What to Do",
+      "why": "covers synced deletion, Optimize iPhone Storage, separate copies and Recently Deleted"
+    },
+    {
+      "from": "/swipe-photo-cleanup.html",
+      "to": "https://getphotocleaner.com/guides/clean-up-camera-roll-fast.html",
+      "kind": "closest",
+      "title": "How to Clean Up Your iPhone Camera Roll Fast",
+      "why": "the swipe method in short sessions"
+    },
+    {
+      "from": "/deleted-photos-storage-still-full.html",
+      "to": "https://getphotocleaner.com/guides/storage-full-after-deleting-photos-iphone.html",
+      "kind": "ported",
+      "title": "iPhone Storage Still Full After Deleting Photos? 7 Checks",
+      "why": "ported 2026-12-03 as a new guide"
+    },
+    {
+      "from": "/limited-photo-access-iphone.html",
+      "to": "https://getphotocleaner.com/guides/limited-photo-access-iphone.html",
+      "kind": "ported",
+      "title": "Limited Photo Access on iPhone: What Apps Can See",
+      "why": "ported 2026-12-03 as a new guide"
+    },
+    {
+      "from": "/live-photos-storage-iphone.html",
+      "to": "https://getphotocleaner.com/guides/live-photos-storage-iphone.html",
+      "kind": "ported",
+      "title": "Live Photos Taking Up Space on iPhone? What to Do",
+      "why": "ported 2026-12-03 as a new guide"
+    },
+    {
+      "from": "/organize-iphone-photo-albums.html",
+      "to": "https://getphotocleaner.com/guides/organize-photos-iphone.html",
+      "kind": "ported",
+      "title": "How to Organize Photos on iPhone: Albums and Folders",
+      "why": "ported 2026-12-03 as a new guide"
+    },
+    {
+      "from": "/guides.html",
+      "to": "https://getphotocleaner.com/",
+      "kind": "closest",
+      "title": "Photo Cleaner: Swipe Cleanup – Free Up iPhone Storage",
+      "why": "the guides list is on the home page"
+    },
+    {
+      "from": "/best-photo-cleaner-apps.html",
+      "to": "https://getphotocleaner.com/compare/best-photo-cleaner-apps-iphone.html",
+      "kind": "same",
+      "title": "Best Photo Cleaner Apps for iPhone (2026 Comparison)",
+      "why": "same topic"
+    },
+    {
+      "from": "/cleanup-alternative.html",
+      "to": "https://getphotocleaner.com/compare/best-photo-cleaner-apps-iphone.html",
+      "kind": "closest",
+      "title": "Best Photo Cleaner Apps for iPhone (2026 Comparison)",
+      "why": "the comparison includes Cleanup"
+    },
+    {
+      "from": "/how-it-works.html",
+      "to": "https://getphotocleaner.com/",
+      "kind": "closest",
+      "title": "Photo Cleaner: Swipe Cleanup – Free Up iPhone Storage",
+      "why": "features, the Trash Bin and the FAQ are on the home page"
+    },
+    {
+      "from": "/404.html",
+      "to": "https://getphotocleaner.com/",
+      "kind": "fallback",
+      "title": "Photo Cleaner: Swipe Cleanup – Free Up iPhone Storage",
+      "why": "any unknown path goes to the home page"
+    }
+  ]
+}

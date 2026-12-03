@@ -1,142 +1,177 @@
 #!/usr/bin/env python3
-"""Check generated pages before deployment; no third-party dependencies required."""
-import html,json,re,sys,xml.etree.ElementTree as ET
-from html.parser import HTMLParser
-from pathlib import Path
-from urllib.parse import urlsplit,parse_qs,unquote
-ROOT=Path(__file__).resolve().parent.parent
-CONFIG=json.loads((ROOT/'_ops/config.json').read_text());BASE=CONFIG['base'].rstrip('/')+'/'
-APP_ID=CONFIG['appId'];OLD_APP_ID='6754815949'  # Photo Cleaner: Swipe & Delete, deleted from the App Store on 2026-11-21
-PLAY=CONFIG.get('google_play') or {};PLAY_ON=bool(PLAY.get('enabled'))
-errors=[]
-class Page(HTMLParser):
- def __init__(self):
-  super().__init__();self.h1=0;self.title='';self.desc='';self.canon='';self.ids=set();self.links=[];self.images=[];self.ld=[];self.inTitle=False;self.inLd=False;self.buf='';self.text=[]
- def handle_starttag(self,t,attrs):
-  a=dict(attrs)
-  if a.get('id'):self.ids.add(a['id'])
-  if t=='h1':self.h1+=1
-  if t=='title':self.inTitle=True
-  if t=='meta' and a.get('name')=='description':self.desc=a.get('content','')
-  if t=='link' and a.get('rel')=='canonical':self.canon=a.get('href','')
-  if t=='a':self.links.append(a.get('href',''))
-  if t=='img':self.images.append(a)
-  for k in ('src','poster','data-src'):
-   if a.get(k):self.links.append(a[k])
-  if t=='link' and a.get('rel') in ('stylesheet','icon'):self.links.append(a['href'])
-  if t=='script' and a.get('type')=='application/ld+json':self.inLd=True;self.buf=''
- def handle_data(self,d):
-  if self.inTitle:self.title+=d
-  if self.inLd:self.buf+=d
-  elif not self.inTitle:self.text.append(d)
- def handle_endtag(self,t):
-  if t=='title':self.inTitle=False
-  if t=='script' and self.inLd:self.inLd=False;self.ld.extend(json.loads(self.buf))
-pages={}
-raws={}
-for f in ROOT.glob('*.html'):
- if re.match(r'google[0-9a-f]+\.html',f.name):continue
- p=Page();raws[f.name]=f.read_text()
- try:p.feed(raws[f.name])
- except Exception as e:errors.append(f'{f.name}: parse/JSON-LD error {e}')
- pages[f.name]=p
-sitemap={x.text for x in ET.parse(ROOT/'sitemap.xml').getroot().findall('{*}url/{*}loc')};llms=(ROOT/'llms.txt').read_text();full=(ROOT/'llms-full.txt').read_text()
-titles=set();descriptions=set();tags={}
-defined_ids={node['@id'] for p in pages.values() for node in p.ld if '@id' in node}
-for identity in [BASE+'#app',BASE+'#website',BASE+'about.html#author']:
- if identity not in defined_ids:errors.append('Missing defined entity '+identity)
-for name,p in pages.items():
- expected=BASE+('' if name=='index.html' else name)
- if p.h1!=1:errors.append(f'{name}: expected one H1')
- if len(p.title)>60 or not p.title:errors.append(f'{name}: title length {len(p.title)}')
- if len(p.desc)>155 or not p.desc:errors.append(f'{name}: description length {len(p.desc)}')
- if p.title in titles:errors.append(f'{name}: duplicate title')
- if p.desc in descriptions:errors.append(f'{name}: duplicate description')
- titles.add(p.title);descriptions.add(p.desc)
- if p.canon!=expected:errors.append(f'{name}: canonical mismatch')
- if name!='404.html' and (expected not in sitemap or expected not in llms or expected not in full):errors.append(f'{name}: missing sitemap or LLM coverage')
- text=' '.join(p.text)
- # The site serves Photo Cleaner: Swipe Cleanup since 2026-11-27. Nothing may describe the deleted Swipe & Delete app:
- # its name, id, bundle, its "personal cleanup plan", "Quick Sweep" or "unlimited swipes" (Swipe Cleanup's Pro is
- # unlimited deletions). The Android app's Play title is not final: no page names one; the Play badge stays generic.
- old=[r'Photo Cleaner: Swipe (?:&|and) Delete',r'6754815949',r'com\.atabany\.Clarity',r'(?-i:\bClarity\b)',r'personal cleanup plan',r'Quick Sweep',r'unlimited swipes']
- for banned in [r'\$\d',r'\b#1\b',r'guaranteed (?:storage|ranking)',r'\bSwiftSweep\b',r'no data (?:is )?collected']+old:
-  if re.search(banned,text,re.I):errors.append(f'{name}: unsupported or sibling claim {banned}')
- for img in p.images:
-  if any(k not in img for k in ['alt','width','height']):errors.append(f'{name}: image missing alt/dimensions')
- for link in p.links:
-  u=urlsplit(link)
-  if u.scheme:
-   if u.netloc=='apps.apple.com' and OLD_APP_ID in link:errors.append(f'{name}: link to the deleted Swipe & Delete app {link}')
-   if u.netloc=='apps.apple.com' and APP_ID in u.path:
-    q=parse_qs(u.query)
-    if q.get('pt')!=[CONFIG['providerToken']] or q.get('mt')!=['8'] or not q.get('ct'):errors.append(f'{name}: invalid campaign link')
-    else:tags.setdefault(q['ct'][0],set()).add(name)
-   continue
-  if not u.path:
-   if u.fragment and u.fragment not in p.ids:errors.append(f'{name}: missing anchor {link}')
-   continue
-  target=ROOT/unquote(u.path)
-  if target.is_dir():target/= 'index.html'
-  if not target.exists():errors.append(f'{name}: missing target {link}')
-  elif u.fragment and target.name in pages and u.fragment not in pages[target.name].ids:errors.append(f'{name}: target anchor missing {link}')
- for ld in p.ld:
-  if ld.get('@type')=='Article':
-   if ld.get('author',{}).get('@id')!=BASE+'about.html#author':errors.append(f'{name}: inconsistent author identity')
-   if ld.get('about',{}).get('@id')!=BASE+'#app':errors.append(f'{name}: inconsistent app identity')
-  if ld.get('@type')=='Person' and ld.get('@id')!=BASE+'about.html#author':errors.append(f'{name}: inconsistent person identifier')
-  if ld.get('@type')=='FAQPage':
-   for q in ld['mainEntity']:
-    if q['name'] not in text or q['acceptedAnswer']['text'] not in text:errors.append(f'{name}: FAQ markup differs from visible text')
-  if ld.get('@type')=='MobileApplication':
-   f=json.loads((ROOT/'_ops/facts.json').read_text());r=ld['aggregateRating']
-   if r['ratingValue']!=f['worldAverageRating'] or r['ratingCount']!=f['worldRatingCount']:errors.append(f'{name}: rating mismatch')
-   if f"from {f['worldRatingCount']} ratings on the App Store worldwide" not in text:errors.append(f'{name}: visible rating lacks the worldwide count')
-   if ld.get('identifier',{}).get('value')!=CONFIG['appId']:errors.append(f'{name}: incorrect app-store identity')
-   if ld.get('@id')!=BASE+'#app':errors.append(f'{name}: inconsistent application identifier')
-for name,raw in raws.items():
- if f'name="apple-itunes-app" content="app-id={APP_ID},' not in raw:errors.append(f'{name}: Smart App Banner does not point at app {APP_ID}')
- if OLD_APP_ID in raw:errors.append(f'{name}: mentions the deleted app id {OLD_APP_ID}')
-# Google Play (config.json google_play). Off: no Play link, badge or pair anywhere, so publishing changes nothing visible.
-# On (owner rule 2026-11-26): every App Store badge has its Google Play badge beside it in one .store-pair, on every page
-# and device, with Google's trademark line; nothing in style.css may hide a store badge.
-for name,raw in raws.items():
- apple=re.findall(r'<a class="download(?: nav-download)?" href="https://apps\.apple\.com/',raw)
- play=re.findall(r'<a class="download play(?: nav-download)?" href="https://play\.google\.com/store/apps/details\?id=com\.atabany\.photocleaner',raw)
- if not PLAY_ON:
-  if 'play.google.com' in raw or 'google-play-badge' in raw or 'store-pair' in raw:errors.append(f'{name}: Google Play shown while google_play.enabled is false')
-  continue
- if len(apple)!=len(play):errors.append(f'{name}: {len(apple)} App Store badges but {len(play)} Google Play badges; every App Store badge needs its Google Play badge')
- pairs=re.findall(r'<div class="store-pair[^"]*"><a class="download(?: nav-download)?" href="https://apps\.apple\.com/[^>]*>.*?</a><a class="download play',raw)
- if len(pairs)!=len(apple):errors.append(f'{name}: an App Store badge is not paired with its Google Play badge')
- if 'Google Play and the Google Play logo are trademarks of Google LLC.' not in raw:errors.append(f'{name}: Google Play badge without the trademark line')
-if PLAY_ON:
- if urlsplit(PLAY.get('url','')).netloc!='play.google.com' or 'id=com.atabany.photocleaner' not in PLAY.get('url',''):errors.append('google_play.url is not com.atabany.photocleaner on Google Play')
- if not (ROOT/'assets/google-play-badge.svg').exists():errors.append('missing assets/google-play-badge.svg')
- if 'play.google.com' not in llms:errors.append('llms.txt does not name the Google Play listing')
-elif 'play.google.com' in llms or 'play.google.com' in full:errors.append('llms files name Google Play while google_play.enabled is false')
-css=(ROOT/'style.css').read_text()
-for sels,body in re.findall(r'([^{}]+)\{([^{}]*)\}',css):
- if re.search(r'display:\s*none|visibility:\s*hidden',body):
-  for sel in sels.split(','):
-   last=re.sub(r':not\([^)]*\)','',re.split(r'\s*[\s>+~]\s*',sel.strip())[-1])
-   if re.search(r'\.(?:play|play-badge|store-pair|download|badge)(?![\w-])',last):errors.append(f'style.css: {sel.strip()} hides a store badge; every visitor sees both')
-for tag,names in tags.items():
- if len(names)>1:errors.append(f'Campaign tag reused across pages: {tag}: {names}')
-for path in sitemap:
- if path not in {BASE+('' if n=='index.html' else n) for n in pages if n!='404.html'}:errors.append(f'Unknown sitemap URL {path}')
-robots=(ROOT/'robots.txt').read_text()
-for bot in ['OAI-SearchBot','Claude-SearchBot','PerplexityBot','Googlebot','Bingbot']:
- group=next((g for g in robots.split('\n\n') if 'User-agent: '+bot+'\n' in g+'\n'),None)
- if not group or 'Allow: /' not in group:errors.append('Missing crawler allowance '+bot)
- elif 'Disallow:' not in group or '_ops/' not in group:errors.append('Missing operations exclusion '+bot)
-if CONFIG.get('googleSiteVerification') and ('name="google-site-verification" content="'+CONFIG['googleSiteVerification']+'"') not in (ROOT/'index.html').read_text():errors.append('Missing Google verification tag')
-for page in ('index.html','how-it-works.html'):
- if 'FAQPage' not in {x.get('@type') for x in pages[page].ld}:errors.append(f'{page}: missing matching FAQ structured data')
-key=CONFIG['indexNowKey']
-if (ROOT/(key+'.txt')).read_text()!=key:errors.append('IndexNow key mismatch')
-for g in json.loads((ROOT/'_ops/guides.json').read_text()) if (ROOT/'_ops/guides.json').exists() else []:
- words=len(re.findall(r'\b\w+\b',re.sub('<[^>]+>',' ',g['intro']+' '.join(s['html'] for s in g['sections'])+' '.join(f['answer'] for f in g['faqs']))))
- if not 800<=words<=1300:errors.append(f'{g["slug"]}: guide length {words}, expected 800–1300')
-if errors:print('\n'.join(errors));sys.exit(1)
-print(f'OK — {len(pages)} pages, links, campaigns, structured data, sitemap and guide lengths checked')
+"""Check swipeanddelete.app in redirect mode before publishing. Prints OK or the problems (exit 1).
+
+    python3 _ops/validate.py                      targets checked against https://getphotocleaner.com/sitemap.xml
+    python3 _ops/validate.py --sitemap PATH       ... against a local sitemap.xml (before getphotocleaner.com is pushed)
+    python3 _ops/validate.py --live               also fetch every old URL from the live site and every target:
+                                                  the old URL must serve this repo's redirect page, the target 200
+
+Checks: every HTML page is a redirect page (canonical, meta refresh, location.replace and a visible link, all to the
+same target, no noindex) whose target is the one _ops/redirects.json lists for that path; every map entry has its
+page and every page has an entry; every target is a getphotocleaner.com URL in that site's sitemap; generated files
+match _ops/build_redirects.py; the sitemap lists exactly the old URLs; robots.txt allows all; the search
+verification files (CNAME, BingSiteAuth.xml, the IndexNow key file, the Google tag on index.html) are intact; no
+file names the deleted sibling app (Photo Cleaner: Swipe & Delete) by its App Store id, bundle id or features; no
+page references a local file that doesn't exist.
+"""
+import hashlib
+import html.parser
+import json
+import pathlib
+import re
+import ssl
+import subprocess
+import sys
+import urllib.request
+import xml.etree.ElementTree as ET
+from urllib.parse import urlsplit
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(ROOT / "_ops"))
+import build_redirects  # noqa: E402
+
+MAP = build_redirects.MAP
+CONFIG = build_redirects.CONFIG
+SITE, OFFICIAL = MAP["site"], MAP["official_site"]
+# Search verification files: kept byte for byte (sha256 recorded when redirect mode started, 2026-12-03).
+VERIFY = {
+    "CNAME": "0effb94dc5cde20102e6d11fba6312eafbd639214499bdc2ff5dc9ccc8c6bc65",
+    "BingSiteAuth.xml": "1df836eb81ef96e28b491cf023488976f5b50e1a0823481f936b230b5ddece7d",
+    CONFIG["indexNowKey"] + ".txt": "874081d1a7a4292d6c8cbee6c0f03d0aee7aeee5dadfc3cf6ba3a41724f6146c",
+}
+# The deleted sibling app, Photo Cleaner: Swipe & Delete (removed from the App Store 2026-11-21): its App Store id,
+# bundle id, name and the features Swipe Cleanup never had. None may come back on this domain.
+OLD_APP = [r"6754815949", r"com\.atabany\.Clarity", r"(?-i:\bClarity\b)", r"Photo Cleaner: Swipe (?:&|&amp;|and) Delete",
+           r"personal cleanup plan", r"Quick Sweep", r"unlimited swipes"]
+CTX = ssl.create_default_context(cafile="/etc/ssl/cert.pem")
+problems = []
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (site check)"})
+    with urllib.request.urlopen(req, context=CTX, timeout=30) as r:
+        return r.status, r.read().decode("utf-8", "replace")
+
+
+class Page(html.parser.HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.canon, self.refresh, self.robots, self.links, self.refs, self.scripts = None, None, "", [], [], []
+        self.in_script = False
+
+    def handle_starttag(self, tag, a):
+        a = dict(a)
+        if tag == "link" and a.get("rel") == "canonical": self.canon = a.get("href")
+        if tag == "meta" and (a.get("http-equiv") or "").lower() == "refresh": self.refresh = a.get("content", "")
+        if tag == "meta" and (a.get("name") or "").lower() in ("robots", "googlebot", "bingbot"): self.robots += a.get("content", "")
+        if tag == "a": self.links.append(a.get("href", ""))
+        for k in ("src", "href", "poster"):
+            if a.get(k) and tag != "a" and not (tag == "link" and a.get("rel") == "canonical"): self.refs.append(a[k])
+        if tag == "script": self.in_script = True
+
+    def handle_endtag(self, tag):
+        if tag == "script": self.in_script = False
+
+    def handle_data(self, d):
+        if self.in_script: self.scripts.append(d)
+
+
+def target_sitemap():
+    if "--sitemap" in sys.argv:
+        text = pathlib.Path(sys.argv[sys.argv.index("--sitemap") + 1]).read_text()
+    else:
+        status, text = fetch(OFFICIAL + "sitemap.xml")
+    return {x.text.strip() for x in ET.fromstring(text.encode()).iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+
+
+# The map itself
+entries = {}
+for r in MAP["redirects"]:
+    if r["from"] in entries: problems.append(f"redirects.json: {r['from']} listed twice")
+    entries[r["from"]] = r
+    if not r["to"].startswith(OFFICIAL): problems.append(f"redirects.json: {r['from']} -> {r['to']} is not on {OFFICIAL}")
+    if urlsplit(r["to"]).fragment or urlsplit(r["to"]).query: problems.append(f"redirects.json: {r['to']} must have no query or fragment")
+    if r["kind"] not in MAP["kinds"]: problems.append(f"redirects.json: {r['from']} has unknown kind {r['kind']}")
+if entries.get("/404.html", {}).get("to") != OFFICIAL: problems.append("redirects.json: /404.html must send to the home page")
+try:
+    official = target_sitemap()
+    for r in MAP["redirects"]:
+        if r["to"] not in official: problems.append(f"{r['from']}: target {r['to']} is not in {OFFICIAL}sitemap.xml")
+except Exception as e:  # noqa: BLE001
+    problems.append(f"could not read the target sitemap: {e}")
+
+# Every page is a redirect page for its own map entry
+pages = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.html")
+               if not p.relative_to(ROOT).as_posix().startswith(("_ops/", ".git/")) and not re.match(r"google[0-9a-f]+\.html$", p.name))
+by_file = {build_redirects.file_for(k): v for k, v in entries.items()}
+for name in pages:
+    if name not in by_file:
+        problems.append(f"{name}: no entry in redirects.json")
+        continue
+    to = by_file[name]["to"]
+    raw = (ROOT / name).read_text()
+    p = Page(); p.feed(raw)
+    if p.canon != to: problems.append(f"{name}: canonical {p.canon} != {to}")
+    if not p.refresh or not re.fullmatch(r"0;\s*url=" + re.escape(to), p.refresh.strip()): problems.append(f"{name}: meta refresh is not '0; url={to}'")
+    if f"location.replace({json.dumps(to)})" not in "".join(p.scripts): problems.append(f"{name}: no location.replace to {to}")
+    if to not in p.links: problems.append(f"{name}: no visible link to {to}")
+    if "noindex" in p.robots.lower() or "none" in p.robots.lower(): problems.append(f"{name}: must not be noindex")
+    for ref in p.refs:
+        u = urlsplit(ref)
+        if not u.scheme and not (ROOT / u.path.lstrip("/")).exists(): problems.append(f"{name}: references missing file {ref}")
+for name in by_file:
+    if name not in pages: problems.append(f"{name}: listed in redirects.json but the page is missing")
+
+# Generated files are current; the sitemap names exactly the old URLs; robots allows all
+for name, text in build_redirects.outputs().items():
+    if not (ROOT / name).exists() or (ROOT / name).read_text() != text:
+        problems.append(f"{name}: out of date (python3 _ops/build_redirects.py)")
+locs = {x.text for x in ET.parse(ROOT / "sitemap.xml").getroot().iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+want = {SITE + ("" if f == "index.html" else f) for f in by_file if f != "404.html"}
+if locs != want: problems.append(f"sitemap.xml: differs from the old URLs ({sorted(locs ^ want)})")
+robots = (ROOT / "robots.txt").read_text()
+if "User-agent: *\nAllow: /" not in robots or "Disallow" in robots or f"Sitemap: {SITE}sitemap.xml" not in robots:
+    problems.append("robots.txt: must allow all and name the sitemap")
+for txt in ("llms.txt", "llms-full.txt"):
+    if OFFICIAL not in (ROOT / txt).read_text(): problems.append(f"{txt}: does not name {OFFICIAL}")
+
+# Search verification files
+for name, digest in VERIFY.items():
+    f = ROOT / name
+    if not f.exists() or hashlib.sha256(f.read_bytes()).hexdigest() != digest: problems.append(f"{name}: missing or changed (search verification)")
+if (ROOT / (CONFIG["indexNowKey"] + ".txt")).exists() and (ROOT / (CONFIG["indexNowKey"] + ".txt")).read_text() != CONFIG["indexNowKey"]:
+    problems.append("IndexNow key file does not match _ops/config.json")
+gtag = f'<meta name="google-site-verification" content="{CONFIG["googleSiteVerification"]}">'
+if gtag not in (ROOT / "index.html").read_text(): problems.append("index.html: Google site verification tag missing")
+if not (ROOT / ".nojekyll").exists(): problems.append(".nojekyll missing (GitHub Pages would hide _ops)")
+
+# The deleted sibling app never comes back
+tracked = subprocess.run(["git", "ls-files", "-co", "--exclude-standard"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+for name in tracked:
+    if name == "_ops/validate.py" or not (ROOT / name).is_file(): continue
+    try: text = (ROOT / name).read_text()
+    except UnicodeDecodeError: continue
+    for pat in OLD_APP:
+        if re.search(pat, text, re.I): problems.append(f"{name}: names the deleted Swipe & Delete app ({pat})")
+
+# Optional: the live sites
+if "--live" in sys.argv:
+    for name in pages:
+        url = SITE + ("" if name == "index.html" else name)
+        try:
+            status, body = fetch(url)
+            if body != (ROOT / name).read_text(): problems.append(f"live {url}: not yet the redirect page in this repo ({status})")
+        except Exception as e:  # noqa: BLE001
+            if name != "404.html": problems.append(f"live {url}: {e}")
+    for to in sorted({r["to"] for r in MAP["redirects"]}):
+        try:
+            status, _ = fetch(to)
+            if status != 200: problems.append(f"live {to}: HTTP {status}")
+        except Exception as e:  # noqa: BLE001
+            problems.append(f"live {to}: {e}")
+
+if problems:
+    print("\n".join(problems)); sys.exit(1)
+print(f"OK — {len(pages)} redirect pages, {len(set(r['to'] for r in MAP['redirects']))} targets on {OFFICIAL}, verification files intact"
+      + (", live sites checked" if "--live" in sys.argv else ""))

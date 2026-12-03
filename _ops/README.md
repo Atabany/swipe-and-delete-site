@@ -1,44 +1,54 @@
-# Website operations
+# swipeanddelete.app: redirect mode
 
-Since 27 November 2026 swipeanddelete.app serves **Photo Cleaner: Swipe Cleanup** (App Store id 6746700862,
-`com.atabany.PhotoCleaner`), the owner's one live iOS photo cleaner. The app this site was first built for, Photo Cleaner:
-Swipe & Delete (6754815949, `com.atabany.Clarity`), was deleted from the App Store on 21 November 2026; `validate.py` fails on
-its id, its bundle and its features ("personal cleanup plan", "Quick Sweep", "unlimited swipes").
+Since 3 December 2026 this site only sends visitors and search engines to **getphotocleaner.com**, the one official
+website of Photo Cleaner: Swipe Cleanup (App Store id 6746700862). The owner, asked whether swipeanddelete.app should
+send its visitors and search credit to getphotocleaner.com or keep its own design, answered "do the best": two official
+sites for one app split ranking signals and repeated the same guide topics, so they were merged. Every old URL has a
+precise new home; four guides that had no twin there were rewritten on getphotocleaner.com first (Live Photos storage,
+storage still full after deleting, Limited Photo Access, organizing photos).
 
-Edit guide content in guides.json, comparisons in comparisons.json, the product page in product-pages.json, shared markup in
-build.py, and base URL, app id and switches in config.json. Render with `python3 _ops/build.py` then require
-`python3 _ops/validate.py` to print OK. This is a plain static site; no install or runtime build is needed by GitHub Pages.
+## Files
 
-The app repo's site/ directory is the source of truth. Preserve search verification files in the deployment checkout. Never
-publish private app docs, keys, or analytics exports. App images (icon, App Store screenshots, preview video, OG image) are
-copied from the live app's website, getphotocleaner.com (`~/indie/photo-cleaner-app-site/assets`); refresh them from there after
-a new App Store release. Listing facts come from `python3 _ops/refresh_facts.py`.
+- `_ops/redirects.json`: the map. One entry per old URL: `from` (path here), `to` (getphotocleaner.com URL), `kind`
+  (home, same topic, ported guide, closest page, 404 fallback), the target's `title` and `why`.
+- `_ops/build_redirects.py`: writes every page from the map (a minimal page each: canonical, `meta refresh` 0,
+  `location.replace`, one visible line with a link, no noindex), `404.html` (to the home page), `sitemap.xml` (the old
+  URLs, so crawlers revisit and see the redirects), `robots.txt` (allow all), `llms.txt` / `llms-full.txt` (a short note
+  that the official site is getphotocleaner.com, plus where each page went) and `_ops/cloudflare-bulk-redirects.csv`.
+- `_ops/validate.py`: must print OK before every push. It checks that every page redirects to the getphotocleaner.com
+  URL the map lists, that every target is in getphotocleaner.com's live sitemap, that generated files are current,
+  that the verification files are intact, and that nothing names the deleted sibling app (ids and phrases are listed
+  in the script). `--sitemap PATH` checks targets against a local sitemap; `--live` also fetches every old URL and
+  every target.
+- Kept byte for byte, never generated: `CNAME`, `BingSiteAuth.xml`, the IndexNow key file
+  `45ff1669ebad41f381f6174b5f3b0c873.txt`, `.nojekyll`. `index.html` keeps the Google site verification tag
+  (value in `_ops/config.json`).
+- `_ops/indexnow.sh` / `indexnow.py`: ping IndexNow for URLs on this host, e.g. every old URL:
+  `sh _ops/indexnow.sh $(python3 -c "import re;print(' '.join(re.findall(r'<loc>(.*?)</loc>',open('sitemap.xml').read())))")`.
 
-## Google Play badge (off until the Android app is live)
+## Change a redirect
 
-`config.json` → `google_play`:
+Edit `_ops/redirects.json` (the target must already be live on getphotocleaner.com and in its sitemap), then
+`python3 _ops/build_redirects.py && python3 _ops/validate.py`, commit, push, and check with `python3 _ops/validate.py --live`
+once GitHub Pages has deployed (a minute or two). If the Cloudflare 301 is on, re-import
+`_ops/cloudflare-bulk-redirects.csv` into the Bulk Redirect list too.
 
-```json
-"google_play": {"enabled": false, "url": "https://play.google.com/store/apps/details?id=com.atabany.photocleaner"}
-```
+## The real 301 (Cloudflare, not done yet)
 
-While `enabled` is false, no page carries a Play link, badge or `.store-pair` wrapper (validate.py checks it), so the site looks
-exactly as it does without the feature. To switch it on once the app is live on Google Play:
+GitHub Pages can't send a 301, so these pages redirect with `meta refresh` + JavaScript, which Google and Bing treat as a
+redirect but weaker. The domain's DNS is on Cloudflare (A/AAAA records to GitHub Pages and `www` CNAME to
+atabany.github.io, all DNS only). To serve a true 301: proxy the records, set SSL/TLS to Full (not Flexible, not
+strict), and add a Bulk Redirect list imported from `_ops/cloudflare-bulk-redirects.csv` (301, preserve query string,
+include subdomains) with a Bulk Redirect rule. The verification files are not in the list, so they keep being served
+from GitHub Pages. Exact steps: `docs/HANDOFF.md` in the iOS app repo (`~/indie/PhotoCleaner`).
 
-1. Open the Play URL in a browser and check it shows the published app.
-2. Set `"enabled": true` in `_ops/config.json`.
-3. `python3 _ops/build.py && python3 _ops/validate.py` (must print OK), check the home page and a guide at 390 px and 1280 px.
-4. Read the visible copy that says "iPhone and iPad" (home FAQ, about, support) and decide what to say about Android; never
-   name an Android app title until the owner confirms it. The fact block (one generic sentence: "An Android version is
-   available on Google Play."), llms.txt and the privacy page's link note switch automatically; the JSON-LD stays the iOS app's.
-5. Publish as usual and ping IndexNow for the changed URLs.
+## Undo redirect mode
 
-When enabled, every App Store badge (header, hero, every guide's closing call to action, the home page's last section) gets the
-official Google Play badge beside it in one `.store-pair`, App Store first, same visible height, on every device (owner rule,
-26 November 2026: every visitor sees both badges; a device flag may only reorder them or add a desktop QR code). The footer adds
-Google's trademark line. Play links carry the page's campaign as the install referrer
-(`referrer=utm_source=swipeanddelete.app&utm_medium=web&utm_campaign=web_<page>`), read in Play Console's acquisition reports.
-validate.py then fails if any App Store badge lacks its Play badge, a pair is broken, the trademark line is missing, the URL is not
-`com.atabany.photocleaner`, or style.css hides a store badge. The badge artwork is Google's official English badge
-(`assets/google-play-badge.svg`, the same file as the Photo Print site), labelled only "Get it on Google Play"; the site is
-English only. The Android app's Play title is not final, so no page names it.
+The full site this domain served until 3 December 2026 is in git: commit `d91fda1` ("Show the worldwide rating with its
+count"). To bring it back, `git revert` the redirect commit (or `git checkout d91fda1 -- .` and remove the redirect
+files), run that version's `python3 _ops/build.py && python3 _ops/validate.py`, push, and turn off any Cloudflare Bulk
+Redirect rule. Its source copy also lives in `~/indie/PhotoCleaner-2/site/` (not updated for redirect mode; don't
+mirror it here while redirect mode is on). Restoring it would bring back two official sites for one app; ask the owner
+first.
+
+This repo is public and carries no handoff: its state is written in the iOS app repo's `docs/HANDOFF.md`.
