@@ -49,10 +49,10 @@
     },
     {
       "from": "/cleanup-planner.html",
-      "to": "https://getphotocleaner.com/tools/storage-calculator.html",
+      "to": "https://getphotocleaner.com/tools/photo-cleanup-simulator.html",
       "kind": "same",
-      "title": "iPhone Photo Storage Calculator",
-      "why": "same job: estimate the storage of photos, screenshots and videos you plan to review"
+      "title": "Photo Cleanup Savings Estimator & Swipe Simulator",
+      "why": "same job: estimate storage savings and cleanup time from duplicates, screenshots and videos"
     },
     {
       "from": "/delete-duplicate-photos-iphone.html",
@@ -140,10 +140,10 @@
     },
     {
       "from": "/cleanup-alternative.html",
-      "to": "https://getphotocleaner.com/compare/best-photo-cleaner-apps-iphone.html",
-      "kind": "closest",
-      "title": "Best Photo Cleaner Apps for iPhone (2026 Comparison)",
-      "why": "the comparison includes Cleanup"
+      "to": "https://getphotocleaner.com/compare/cleanup-app-alternative.html",
+      "kind": "same",
+      "title": "Cleanup App Alternative: Cost, Cancelling, Other Options",
+      "why": "exact match: dedicated Cleanup app alternative comparison"
     },
     {
       "from": "/how-it-works.html",

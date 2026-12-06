@@ -11,7 +11,7 @@ Where each old page went:
 - https://swipeanddelete.app/support.html -> https://getphotocleaner.com/support.html
 - https://swipeanddelete.app/privacy.html -> https://getphotocleaner.com/privacy.html
 - https://swipeanddelete.app/terms.html -> https://getphotocleaner.com/terms.html
-- https://swipeanddelete.app/cleanup-planner.html -> https://getphotocleaner.com/tools/storage-calculator.html
+- https://swipeanddelete.app/cleanup-planner.html -> https://getphotocleaner.com/tools/photo-cleanup-simulator.html
 - https://swipeanddelete.app/delete-duplicate-photos-iphone.html -> https://getphotocleaner.com/guides/delete-duplicate-photos-iphone.html
 - https://swipeanddelete.app/similar-vs-duplicate-photos.html -> https://getphotocleaner.com/guides/delete-similar-photos-iphone.html
 - https://swipeanddelete.app/delete-screenshots-iphone.html -> https://getphotocleaner.com/guides/delete-screenshots-iphone.html
@@ -24,5 +24,5 @@ Where each old page went:
 - https://swipeanddelete.app/organize-iphone-photo-albums.html -> https://getphotocleaner.com/guides/organize-photos-iphone.html
 - https://swipeanddelete.app/guides.html -> https://getphotocleaner.com/
 - https://swipeanddelete.app/best-photo-cleaner-apps.html -> https://getphotocleaner.com/compare/best-photo-cleaner-apps-iphone.html
-- https://swipeanddelete.app/cleanup-alternative.html -> https://getphotocleaner.com/compare/best-photo-cleaner-apps-iphone.html
+- https://swipeanddelete.app/cleanup-alternative.html -> https://getphotocleaner.com/compare/cleanup-app-alternative.html
 - https://swipeanddelete.app/how-it-works.html -> https://getphotocleaner.com/
