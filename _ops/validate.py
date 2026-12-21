@@ -14,6 +14,8 @@ verification files (CNAME, BingSiteAuth.xml, the IndexNow key file, the Google t
 file names the deleted sibling app (Photo Cleaner: Swipe & Delete) by its App Store id, bundle id or features; no
 page references a local file that doesn't exist.
 """
+import csv
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import html.parser
 import json
@@ -22,6 +24,7 @@ import re
 import ssl
 import subprocess
 import sys
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from urllib.parse import urlsplit
@@ -49,7 +52,7 @@ problems = []
 
 
 def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (site check)"})
+    req = urllib.request.Request(url, headers={"User-Agent": "AtabanySiteAudit/1.0"})
     with urllib.request.urlopen(req, context=CTX, timeout=30) as r:
         return r.status, r.read().decode("utf-8", "replace")
 
@@ -155,23 +158,56 @@ for name in tracked:
     for pat in OLD_APP:
         if re.search(pat, text, re.I): problems.append(f"{name}: names the deleted Swipe & Delete app ({pat})")
 
-# Optional: the live sites
+# Derive the expected addresses independently of the Cloudflare export.
+expected = {}
+for path, entry in entries.items():
+    if entry["kind"] == "fallback":
+        continue
+    for host in (urlsplit(SITE).hostname, "www." + urlsplit(SITE).hostname):
+        for variant in (("/", "/index.html") if path == "/" else (path, path.removesuffix(".html"))):
+            expected[host + variant] = entry["to"]
+
+with (ROOT / "_ops/cloudflare-bulk-redirects.csv").open(newline="") as csvfile:
+    rows = list(csv.reader(csvfile))
+    if len(rows) != len(expected) or any(
+        len(row) != 7 or row[2:] != ["301", "TRUE", "FALSE", "FALSE", "FALSE"] for row in rows
+    ) or {row[0]: row[1] for row in rows} != expected:
+        problems.append("Cloudflare CSV must match the map exactly and preserve queries on both hosts")
+
+
+class FirstHop(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def check_live(check):
+    url, destination, local = check
+    opener = urllib.request.build_opener(FirstHop, urllib.request.HTTPSHandler(context=CTX))
+    try:
+        request = urllib.request.Request(url, headers={"User-Agent": "AtabanySiteAudit/1.0"})
+        with opener.open(request, timeout=20) as response:
+            if destination or response.status != 200:
+                return f"{url}: unexpected HTTP {response.status}"
+            if local and response.read() != (ROOT / local).read_bytes():
+                return f"{url}: live file differs from repository"
+    except urllib.error.HTTPError as error:
+        with error:
+            if not destination or error.code != 301 or error.headers.get("Location") != destination:
+                return f"{url}: got HTTP {error.code} to {error.headers.get('Location')}, expected {destination or '200'}"
+    except OSError as error:
+        return f"{url}: {error}"
+
+
 if "--live" in sys.argv:
-    for name in pages:
-        url = SITE + ("" if name == "index.html" else name)
-        try:
-            status, body = fetch(url)
-            if body != (ROOT / name).read_text(): problems.append(f"live {url}: not yet the redirect page in this repo ({status})")
-        except Exception as e:  # noqa: BLE001
-            if name != "404.html": problems.append(f"live {url}: {e}")
-    for to in sorted({r["to"] for r in MAP["redirects"]}):
-        try:
-            status, _ = fetch(to)
-            if status != 200: problems.append(f"live {to}: HTTP {status}")
-        except Exception as e:  # noqa: BLE001
-            problems.append(f"live {to}: {e}")
+    query = "?utm_source=check&utm_campaign=old%20links&v=2"
+    checks = [("https://" + src + query, dst + query, None) for src, dst in expected.items()]
+    checks.extend((dst, None, None) for dst in set(expected.values()))
+    checks.extend((SITE + f, None, f) for f in
+                  ["robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt", "BingSiteAuth.xml", CONFIG["indexNowKey"] + ".txt"])
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        problems.extend(error for error in pool.map(check_live, checks) if error)
 
 if problems:
     print("\n".join(problems)); sys.exit(1)
 print(f"OK — {len(pages)} redirect pages, {len(set(r['to'] for r in MAP['redirects']))} targets on {OFFICIAL}, verification files intact"
-      + (", live sites checked" if "--live" in sys.argv else ""))
+      + (f", {len(expected)} direct 301s and live destinations checked" if "--live" in sys.argv else ""))

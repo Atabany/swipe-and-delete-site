@@ -30,17 +30,20 @@ storage still full after deleting, Limited Photo Access, organizing photos).
 
 Edit `_ops/redirects.json` (the target must already be live on getphotocleaner.com and in its sitemap), then
 `python3 _ops/build_redirects.py && python3 _ops/validate.py`, commit, push, and check with `python3 _ops/validate.py --live`
-once GitHub Pages has deployed (a minute or two). If the Cloudflare 301 is on, re-import
-`_ops/cloudflare-bulk-redirects.csv` into the Bulk Redirect list too.
+once GitHub Pages has deployed and the active list matches the map. Use
+`_ops/cloudflare-bulk-redirects.csv` to refresh the Bulk Redirect list.
 
-## The real 301 (Cloudflare, not done yet)
+## Permanent redirects on Cloudflare · 21 December 2026
 
-GitHub Pages can't send a 301, so these pages redirect with `meta refresh` + JavaScript, which Google and Bing treat as a
-redirect but weaker. The domain's DNS is on Cloudflare (A/AAAA records to GitHub Pages and `www` CNAME to
-atabany.github.io, all DNS only). To serve a true 301: proxy the records, set SSL/TLS to Full (not Flexible, not
-strict), and add a Bulk Redirect list imported from `_ops/cloudflare-bulk-redirects.csv` (301, preserve query string,
-include subdomains) with a Bulk Redirect rule. The verification files are not in the list, so they keep being served
-from GitHub Pages. Exact steps: `docs/HANDOFF.md` in the iOS app repo (`~/indie/PhotoCleaner`).
+Cloudflare handles the first request. The active list covers the bare domain and www with 80 exact
+addresses, including extensionless paths. It keeps the query string and never matches an arbitrary subdomain
+or path suffix. All nine web records are proxied. The two TXT records and Full SSL mode were preserved.
+GitHub Pages continues serving verification files, robots, the sitemap and the fallback HTML.
+
+After any mapping change, compare the generated CSV with the active list, update only that list and run
+`python3 _ops/validate.py --live`. A repository push does not change the Cloudflare rules.
+If a rule misroutes traffic, disable the dedicated bulk redirect rule to return to the existing HTML fallback.
+Leave the canonical targets, verification files and the new website intact.
 
 ## Undo redirect mode
 

@@ -110,14 +110,15 @@ Where each old page went:
 
 def cloudflare_csv():
     """Cloudflare Bulk Redirect list (no header row): source,target,status,preserve query,include subdomains,
-    subpath matching,preserve path suffix. Each page twice: with .html and without (GitHub Pages served both)."""
+    subpath matching,preserve path suffix. Cover only the apex and www, with and without .html."""
     rows = []
     for r in MAP["redirects"]:
         if r["kind"] == "fallback":
             continue
         paths = ["/", "/index.html"] if r["from"] == "/" else [r["from"], r["from"][:-len(".html")]]
         for p in paths:
-            rows.append(f"{HOST}{p},{r['to']},301,TRUE,TRUE,FALSE,FALSE")
+            for host in (HOST, "www." + HOST):
+                rows.append(f"{host}{p},{r['to']},301,TRUE,FALSE,FALSE,FALSE")
     return "\n".join(rows) + "\n"
 
 
